@@ -1,0 +1,60 @@
+---
+description: ADR-022 に基づくハーネス品質ゲート。PR 作成前の必須チェックを強制する。
+globs:
+alwaysApply: true
+---
+
+# ハーネス品質ゲート（ADR-022）
+
+## PR 作成前の必須手順
+
+PR を作成する**前**に、必ず以下を実行してください。
+
+### 1. テスト全通過
+
+```bash
+cd backend && uv run pytest --tb=short -q
+cd ../frontend && npx vitest run
+```
+
+テストが1件でも失敗している場合は、PR 作成せずに修正してください。
+
+### 2. PR_DESCRIPTION.md の作成
+
+リポジトリルートに `PR_DESCRIPTION.md` を作成してください。
+テンプレート: `.github/PR_DESCRIPTION.md.template` を参照。
+
+**必須セクション（合計10行以上）:**
+- `## 変更内容`
+- `## 変更理由`
+- `## テスト方法`
+- `## セキュリティ考慮`
+- `## 関連 ADR / ドキュメント`
+
+### 3. 品質ゲートの実行
+
+```bash
+bash .claude/hooks/pre-finish-gate.sh
+```
+
+- **exit 0**: ゲート通過 → PR 作成に進む
+- **exit 2**: ゲート未通過 → エラーメッセージに従い `PR_DESCRIPTION.md` を修正して再実行
+
+### 4. PR 作成
+
+ゲート通過後に PR を作成してください。
+PR 本文には `PR_DESCRIPTION.md` の内容を使用し、`Closes #<issue番号>` を含めてください。
+
+## 禁止事項
+
+- `git commit --no-verify` は禁止（lefthook フックが必須）
+- `git push --force` は禁止
+- `git push origin main` は禁止（feature ブランチのみ）
+- `.env` の直接編集禁止（`dotenvx set KEY value` を使うこと）
+- 設定ファイル直接編集禁止（`pyproject.toml` / `biome.json` / `lefthook.yml` 等）
+
+## 参照
+
+- ADR-022: `docs/adr/ADR-022-agent-orchestration-ralph-loop.md`
+- PR テンプレート: `.github/PR_DESCRIPTION.md.template`
+- ゲートスクリプト: `.claude/hooks/pre-finish-gate.sh`

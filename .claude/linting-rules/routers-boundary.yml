@@ -1,0 +1,18 @@
+id: routers-direct-import
+language: python
+rule:
+  pattern: from src.$MOD import $$$NAMES
+  not:
+    any:
+      - pattern: from src.config import $$$NAMES
+      - pattern: from src.routers import $$$NAMES
+message: |
+  アーキテクチャ境界違反: routers から他レイヤーへの直接 import が検出されました。
+
+  WHY: ADR-020参照 (docs/adr/ADR-020-architecture-boundary-lint.md)
+  FIX: routers は src.config 経由の設定のみ参照可能。
+       外部サービス呼び出しは src/services/ 等の中間レイヤーに切り出すこと
+  EXAMPLE:
+    Bad:  from src.client import VertexAIClient
+    Good: from src.config import settings  # → services/ 経由で利用
+severity: error

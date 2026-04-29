@@ -1,0 +1,37 @@
+{
+    "last_session": "2026-03-26",
+    "current_branch": "feat/add-api-client-tests",
+    "status": "in_progress",
+    "completed": [
+      "ステップ0: リポジトリ初期化・ブランチ戦略設定",
+      "ステップ1: 開発ツールインストール（uv, terraform, tflint, hadolint, gitleaks, hurl）",
+      "ステップ2: ディレクトリ構造作成（infra/, docs/adr/, scripts/, tests/）",
+      "ステップ3: lefthook pre-commit フック設定",
+      "ステップ4: CLAUDE.md / GEMINI.md / .cursorrules 作成",
+      "ステップ5: .aiignore / .env.template 作成",
+      "ステップ6: GitHub Actions CI ワークフロー（ci.yml）作成",
+      "1Password 設定（op CLI セットアップ・アイテム登録）",
+      "ステップ7: Workload Identity Federation（WIF pool/provider, SA, IAM, Artifact Registry, GitHub Secrets）",
+      "ステップ8: Artifact Registry（Terraform apply 済み。ci.yml はテンプレート運用のため変更なし）",
+      "ステップ9: 予算アラート設定（billing module 作成・apply 済み。月額5000JPY、50/90/100%アラート）",
+      "Gemini統合バックエンド: FastAPI + uv 初期化、routers 9本実装、pytest/ruff/mypy 全パス、ADR-006/007 作成",
+      "Gemini統合フロントエンド: Vite + React + TypeScript + Tailwind CSS 実装。8ページ（Text/Image/Audio/Embedding/Structured/Agent/Document/FunctionCalling）",
+      "GEMINI_API_KEY 更新済み",
+      "Issue駆動開発フロー: auto-approve-gate.sh 緩和 / start-issue / finish-issue / post-merge-review ワークフロー追加"
+    ],
+    "in_progress": "Issue #58: Add API client tests for frontend",
+    "next": [],
+    "known_issues": [
+      "pyenv が uv を横取りする問題: backend/.python-version を削除して解決済み。uv はそのまま実行可能",
+      "Branch Protection 未適用: private リポジトリ + GitHub Free プランのため設定済みだが機能しない。有料プラン移行時または public 化時に自動有効化される"
+    ],
+    "adr_refs": [
+      "ADR-001: prevent_destroy による削除保護",
+      "ADR-002: シークレットは Secret Manager 経由のみ",
+      "ADR-003: lefthook.yml に dockerfile-lint フック追加",
+      "ADR-004: terraform チェックの二層構造（harness-health.sh + CI）",
+      "ADR-005: 自動承認ゲートの3レイヤー設計（permissions.allow / auto-approve-gate.sh / protect-config.sh）",
+      "ADR-006: Gemini API 統合の設計方針（モデル定数の環境変数オーバーライド、503/501 エラー設計）",
+      "ADR-007: セッション管理の暫定対応（Cloud Run 複数インスタンス問題、将来は Redis/Firestore）"
+    ]
+  }

@@ -1,0 +1,2 @@
+{"ts":"2026-04-27T12:29:24Z","tool":"Bash","status":"allowed","input":"bash scripts/harness-health.sh","session":"6b6e23ab-b2ef-45af-887f-00170d9d6ad3"}
+{"ts":"2026-04-27T12:29:34Z","tool":"Bash","status":"allowed","input":"git status --short","session":"6b6e23ab-b2ef-45af-887f-00170d9d6ad3"}

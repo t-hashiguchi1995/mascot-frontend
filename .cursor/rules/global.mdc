@@ -1,0 +1,27 @@
+---
+description: Apply this rule to the entire repository
+globs:
+alwaysApply: true
+---
+# プロジェクト共通ルール
+
+## 真実のソース
+
+このプロジェクトのルールはCLAUDE.mdで一元管理されています。
+作業開始前に必ずCLAUDE.mdを参照してください。
+
+CLAUDE.mdに記載のないルールは以下の優先順位で従います：
+1. `v5.mdc`（タスク分類・実行フロー）
+2. `coding_style.mdc`（言語別コーディング規約）
+3. `prompt-injection-guard.mdc`（セキュリティ）
+
+## プロジェクト定義
+
+# 技術スタック
+@technologystack.md
+
+# ディレクトリ構成
+@directorystructure.md
+
+# 開発ガイドライン
+@developerguide.md
