@@ -1,0 +1,24 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "genk-ai1.2.moc3",
+		"Textures": [
+			"genk-ai1.2.2048/texture_00.png"
+		],
+		"Physics": "genk-ai1.2.physics3.json",
+		"Expressions": [
+			{ "Name": "angry", "File": "expressions/angry.exp3.json" },
+			{ "Name": "happy", "File": "expressions/happy.exp3.json" },
+			{ "Name": "sad", "File": "expressions/sad.exp3.json" },
+			{ "Name": "shy", "File": "expressions/shy.exp3.json" },
+			{ "Name": "surprised", "File": "expressions/surprised.exp3.json" }
+		]
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": []
+		}
+	]
+}
